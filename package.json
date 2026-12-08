@@ -1,0 +1,20 @@
+{
+  "name": "bookbox-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "build": "expo export --platform all"
+  },
+  "dependencies": {
+    "expo": "57.0.29",
+    "react": "19.2.3",
+    "react-native": "0.86.3"
+  }
+}
