@@ -25,12 +25,13 @@ function bookCount(total) {
   return `${total} книг`;
 }
 
-function BookCard({ book, width }) {
+function BookCard({ book, width, onOpen }) {
   const [failedImage, setFailedImage] = useState(null);
   const [top, bottom, ink] = covers[(Number.parseInt(book.id.slice(-2), 16) || 0) % covers.length];
 
   return (
-    <View testID={`book-${book.id}`} style={[styles.card, { width }]}>
+    <Pressable testID={`book-${book.id}`} style={[styles.card, { width }]} onPress={() => onOpen(book.id)}
+      accessibilityRole="button" accessibilityLabel={`${book.title}, ${price.format(book.price)} BYN, ${book.stock ? 'в наличии' : 'нет в наличии'}`}>
       <LinearGradient colors={[top, bottom]} start={{ x: 0, y: 0 }} end={{ x: .6, y: 1 }} style={styles.cover}
         accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <View style={[styles.coverFrame, { borderColor: ink }]} />
@@ -46,7 +47,7 @@ function BookCard({ book, width }) {
       <Text style={[styles.availability, book.stock <= 0 && styles.availabilityOut]}>
         {book.stock > 0 ? 'В наличии' : 'Нет в наличии'}
       </Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -91,7 +92,7 @@ function AppliedFilters({ params, onChange }) {
   );
 }
 
-export function Catalog() {
+export function Catalog({ onBook, revision }) {
   const { width } = useWindowDimensions();
   const columns = width >= 1024 ? 4 : width >= 768 ? 3 : 2;
   const gutter = width >= 1024 ? 44 : width >= 768 ? 32 : width >= 430 ? 20 : 16;
@@ -131,7 +132,7 @@ export function Catalog() {
       if (!request.signal.aborted) setCatalog({ status: 'error', items: [], total: 0 });
     });
     return () => request.abort();
-  }, [params, retry]);
+  }, [params, retry, revision]);
 
   function changeParams(change, page = 1) {
     if (Object.hasOwn(change, 'q')) setSearch(change.q);
@@ -197,7 +198,7 @@ export function Catalog() {
 
         {catalog.status === 'ready' ? (
           <View style={[styles.grid, { columnGap: gap }]}>
-            {catalog.items.map((book) => <BookCard key={book.id} book={book} width={cardWidth} />)}
+            {catalog.items.map((book) => <BookCard key={book.id} book={book} width={cardWidth} onOpen={onBook} />)}
           </View>
         ) : <Feedback status={catalog.status} onRetry={() => setRetry((attempt) => attempt + 1)} />}
 

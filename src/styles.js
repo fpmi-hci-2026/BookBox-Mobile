@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   noticeDetail: { ...ui, color: palette.muted, textAlign: 'center' },
   pager: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 10, paddingVertical: 16 },
   pagerText: { ...ui, color: palette.muted },
-  button: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: palette.deep },
+  button: { minWidth: 44, minHeight: 44, paddingHorizontal: 14, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: palette.deep },
   primaryButton: { backgroundColor: palette.deep },
   outlineButton: { backgroundColor: palette.white },
   disabledButton: { opacity: .48 },
