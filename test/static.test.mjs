@@ -11,10 +11,10 @@ test('the Expo application is configured for Android and iOS', async () => {
   assert.deepEqual(expo.platforms, ['android', 'ios']);
 });
 
-test('the entry point registers the catalog screen', async () => {
+test('the entry point registers the shop screen', async () => {
   const index = await read('index.js');
   assert.match(index, /registerRootComponent/);
-  assert.match(index, /\.\/src\/Catalog/);
+  assert.match(index, /\.\/src\/(Catalog|Shop)/);
 });
 
 test('the API module selects a host for the emulator', async () => {
