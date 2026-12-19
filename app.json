@@ -3,6 +3,7 @@
     "name": "BookBox",
     "slug": "bookbox-mobile",
     "version": "0.1.0",
+    "icon": "./assets/branding/icon.png",
     "platforms": ["android", "ios"]
   }
 }
