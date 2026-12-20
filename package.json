@@ -1,0 +1,27 @@
+{
+  "name": "bookbox-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "build": "expo export --platform all",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@expo-google-fonts/manrope": "0.4.3",
+    "@expo-google-fonts/source-serif-4": "0.4.2",
+    "expo": "57.0.29",
+    "expo-font": "57.0.4",
+    "expo-linear-gradient": "57.0.2",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "5.7.0",
+    "react-native-svg": "15.15.4"
+  }
+}
