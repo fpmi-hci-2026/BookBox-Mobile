@@ -22,3 +22,18 @@ test('the API module selects a host for the emulator', async () => {
   assert.match(api, /10\.0\.2\.2/);
   assert.match(api, /EXPO_PUBLIC_API_URL/);
 });
+
+test('the application icon and adaptive icon are configured and present', async () => {
+  const { expo } = JSON.parse(await read('app.json'));
+  assert.equal(expo.icon, './assets/icon.png');
+  assert.equal(expo.ios.icon, './assets/icon.png');
+  assert.equal(expo.android.icon, './assets/icon.png');
+  assert.equal(expo.android.adaptiveIcon.foregroundImage, './assets/adaptive-icon.png');
+  assert.equal(expo.android.adaptiveIcon.backgroundColor, '#2F5D62');
+  assert.equal(expo.android.favicon, './assets/favicon.png');
+  for (const asset of [expo.icon, expo.android.adaptiveIcon.foregroundImage, expo.android.favicon]) {
+    const content = await readFile(new URL(`../${asset}`, import.meta.url));
+    assert.ok(content.length > 100, `${asset} should contain a rendered PNG`);
+    assert.equal(content.subarray(1, 4).toString('ascii'), 'PNG', `${asset} should be a PNG`);
+  }
+});
