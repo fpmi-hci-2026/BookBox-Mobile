@@ -23,17 +23,12 @@ test('the API module selects a host for the emulator', async () => {
   assert.match(api, /EXPO_PUBLIC_API_URL/);
 });
 
-test('the application icon and adaptive icon are configured and present', async () => {
+test('the application icon is configured and present', async () => {
   const { expo } = JSON.parse(await read('app.json'));
-  assert.equal(expo.icon, './assets/icon.png');
-  assert.equal(expo.ios.icon, './assets/icon.png');
-  assert.equal(expo.android.icon, './assets/icon.png');
-  assert.equal(expo.android.adaptiveIcon.foregroundImage, './assets/adaptive-icon.png');
-  assert.equal(expo.android.adaptiveIcon.backgroundColor, '#2F5D62');
-  assert.equal(expo.android.favicon, './assets/favicon.png');
-  for (const asset of [expo.icon, expo.android.adaptiveIcon.foregroundImage, expo.android.favicon]) {
-    const content = await readFile(new URL(`../${asset}`, import.meta.url));
-    assert.ok(content.length > 100, `${asset} should contain a rendered PNG`);
-    assert.equal(content.subarray(1, 4).toString('ascii'), 'PNG', `${asset} should be a PNG`);
-  }
+  assert.equal(expo.icon, './assets/branding/icon.png');
+  const content = await readFile(new URL(`../${expo.icon}`, import.meta.url));
+  assert.ok(content.length > 100, 'icon should contain a rendered PNG');
+  assert.equal(content.subarray(1, 4).toString('ascii'), 'PNG', 'icon should be a PNG');
+  assert.equal(content.readUInt32BE(16), 1024, 'icon width should be 1024');
+  assert.equal(content.readUInt32BE(20), 1024, 'icon height should be 1024');
 });

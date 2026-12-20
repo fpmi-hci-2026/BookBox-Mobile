@@ -3,21 +3,7 @@
     "name": "BookBox",
     "slug": "bookbox-mobile",
     "version": "0.1.0",
-    "platforms": ["android", "ios"],
-    "icon": "./assets/icon.png",
-    "ios": {
-      "icon": "./assets/icon.png"
-    },
-    "android": {
-      "icon": "./assets/icon.png",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2F5D62"
-      },
-      "favicon": "./assets/favicon.png"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "icon": "./assets/branding/icon.png",
+    "platforms": ["android", "ios"]
   }
 }
