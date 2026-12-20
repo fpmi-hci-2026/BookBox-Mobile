@@ -7,7 +7,7 @@ import { Manrope_700Bold } from '@expo-google-fonts/manrope/700Bold';
 import { Manrope_800ExtraBold } from '@expo-google-fonts/manrope/800ExtraBold';
 import { SourceSerif4_700Bold } from '@expo-google-fonts/source-serif-4/700Bold';
 import { SafeAreaProvider, SafeAreaView, initialWindowMetrics } from 'react-native-safe-area-context';
-import { Catalog } from './src/Catalog';
+import { Shop } from './src/Shop';
 import { palette, styles } from './src/styles';
 
 function App() {
@@ -20,7 +20,7 @@ function App() {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <SafeAreaView style={styles.screen}>
-        {fontsLoaded || fontError ? <Catalog /> : (
+        {fontsLoaded || fontError ? <Shop /> : (
           <ActivityIndicator style={styles.fontLoader} color={palette.deep} accessibilityLabel="Подготовка каталога" />
         )}
       </SafeAreaView>

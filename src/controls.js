@@ -21,10 +21,10 @@ export function Icon({ name, size = 20 }) {
   );
 }
 
-export function Button({ label, onPress, outline = false, disabled = false, style, testID }) {
+export function Button({ label, onPress, outline = false, disabled = false, style, testID, accessibilityLabel }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }}
-      testID={testID} style={[styles.button, outline ? styles.outlineButton : styles.primaryButton, disabled && styles.disabledButton, style]}>
+      testID={testID} accessibilityLabel={accessibilityLabel} style={[styles.button, outline ? styles.outlineButton : styles.primaryButton, disabled && styles.disabledButton, style]}>
       <Text style={outline ? styles.outlineLabel : styles.primaryLabel}>{label}</Text>
     </Pressable>
   );
