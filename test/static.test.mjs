@@ -22,3 +22,13 @@ test('the API module selects a host for the emulator', async () => {
   assert.match(api, /10\.0\.2\.2/);
   assert.match(api, /EXPO_PUBLIC_API_URL/);
 });
+
+test('the application icon is configured and present', async () => {
+  const { expo } = JSON.parse(await read('app.json'));
+  assert.equal(expo.icon, './assets/branding/icon.png');
+  const content = await readFile(new URL(`../${expo.icon}`, import.meta.url));
+  assert.ok(content.length > 100, 'icon should contain a rendered PNG');
+  assert.equal(content.subarray(1, 4).toString('ascii'), 'PNG', 'icon should be a PNG');
+  assert.equal(content.readUInt32BE(16), 1024, 'icon width should be 1024');
+  assert.equal(content.readUInt32BE(20), 1024, 'icon height should be 1024');
+});
